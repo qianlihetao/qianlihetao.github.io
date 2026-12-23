@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邢甘棠 · 个人主页</title>
+  <meta name="description" content="邢甘棠的个人主页：昆明理工大学电子信息工程专业本科生，记录嵌入式学习、编程实践与专业成长。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="邢甘棠个人主页">XGT<span class="dot">.</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" class="active" aria-current="page">首页</a>
+        <a href="about.html">关于我</a>
+        <a href="projects.html">项目作品</a>
+        <a href="contact.html">联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 首页首屏：我是谁 ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">你好，我是 · HELLO</p>
+          <h1 class="hero-title" id="hero-title">邢甘棠<span class="dot">。</span></h1>
+          <p class="hero-role">昆明理工大学 · 电子信息工程 · 2026级</p>
+          <p class="hero-lead">
+            喜欢把复杂的东西拆开、弄懂、再重新装回去。这里记录我在大学里的学习与成长：从 C 语言、Python 到 STM32 单片机，我正在把课堂里的知识一点点做成看得见的东西。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="projects.html">看看我的作品 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="about.html">了解我</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="portrait">
+            <img src="assets/me.jpg" width="640" height="640" alt="邢甘棠的个人照片">
+          </div>
+          <span class="portrait-badge">KUST · EI · 2026</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="identity-strip" aria-label="个人信息速览">
+          <div class="identity-item">
+            <span class="identity-label">SCHOOL / 学校</span>
+            <span class="identity-value">昆明理工大学</span>
+          </div>
+          <div class="identity-item">
+            <span class="identity-label">MAJOR / 专业</span>
+            <span class="identity-value">信息工程与自动化学院 · 电子信息工程</span>
+          </div>
+          <div class="identity-item">
+            <span class="identity-label">FOCUS / 方向</span>
+            <span class="identity-value">嵌入式开发 · 硬件 · Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 正在学习的方向 ========== -->
+    <section class="section" aria-labelledby="focus-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">WHAT I'M LEARNING / 正在学习</p>
+          <h2 id="focus-title">把“感兴趣”变成<span class="accent">真本事。</span></h2>
+          <p>刚入学时，我对硬件工程师的想象大多来自课堂和网络；现在，我通过课程、实验和一个真实的 STM32 项目，一点点把想法落到元件、代码和复测记录上。</p>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="focus-index">01 / HARDWARE</span>
+            <h3>硬件与嵌入式</h3>
+            <p>从第一次点亮 LED，到用 STM32F103 驱动舵机、超声波和 OLED，我在接线、焊接、烧录和复测里学硬件。也慢慢相信：细心和可追溯的记录，是工程师的底线。</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-index">02 / CODE</span>
+            <h3>C / C++ 与 Python</h3>
+            <p>C 语言课上分析交换排序与单调队列；Python 课里完成 turtle 绘图、分支循环、函数复用与词频统计。两种语言，都是把想法变成结果的工具。</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-index">03 / NOTES</span>
+            <h3>记录与复盘</h3>
+            <p>这个网站也是我的学习档案：做过的实验、遇到的报错、核对过的数据，都尽量整理清楚——不只写“怎么改”，也写“为什么错、下次怎样更早发现”。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 代表作入口 ========== -->
+    <section class="section section-band" aria-labelledby="featured-title">
+      <div class="container">
+        <article class="feature-card">
+          <div class="feature-copy">
+            <p class="eyebrow">FEATURED WORK / 代表作</p>
+            <h2 id="featured-title">把一份长文，<br>变成一张<span class="accent">词云</span>。</h2>
+            <p class="feature-text">
+              Python 课程实验四：用列表保留全部记录、用集合去重数词种数、用字典逐词计数，再把词频画成词云。从 6 条运动记录到 2984 个词的政策文本，同一套方法经过了两次验证。
+            </p>
+            <div class="feature-metrics" aria-label="policy.txt 的关键运行结果">
+              <div class="feature-metric">
+                <strong>2984</strong>
+                <span>总词数</span>
+              </div>
+              <div class="feature-metric">
+                <strong>1265</strong>
+                <span>不同词数</span>
+              </div>
+              <div class="feature-metric">
+                <strong>67</strong>
+                <span>“农村”出现次数</span>
+              </div>
+            </div>
+            <a class="btn btn-primary" href="projects.html#lab4">查看实验四完整记录 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="feature-media">
+            <figure class="figure-plate">
+              <img src="assets/lab4-policy-wordcloud.png" width="900" height="500" alt="policy.txt 的实际运行结果词云：农村、乡村、农业等高频词以更大的字号显示">
+              <figcaption>policy.txt 的实际运行结果 · wordcloud 按词频决定字号</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 继续了解 ========== -->
+    <section class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">KEEP EXPLORING / 继续了解</p>
+          <h2 id="explore-title">从这三个入口，认识我和我的作品。</h2>
+        </div>
+
+        <div class="explore-grid">
+          <a class="explore-card" href="about.html">
+            <span class="explore-label">01 / ABOUT</span>
+            <strong>我的成长时间线</strong>
+            <span>从初入昆工、生涯访谈，到 STM32 项目和课程实验。</span>
+            <span class="explore-arrow">了解更多 →</span>
+          </a>
+          <a class="explore-card" href="projects.html">
+            <span class="explore-label">02 / WORKS</span>
+            <strong>项目作品全集</strong>
+            <span>一项代表作 + 三项 Python 课程实验，附真实运行结果。</span>
+            <span class="explore-arrow">看看作品 →</span>
+          </a>
+          <a class="explore-card" href="contact.html">
+            <span class="explore-label">03 / CONTACT</span>
+            <strong>发邮件或看 GitHub</strong>
+            <span>公开邮箱、GitHub 链接和一点交流说明。</span>
+            <span class="explore-arrow">联系我 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">XGT<span class="dot">.</span></span>
+        <span>© 2026 邢甘棠 · 昆明理工大学 电子信息工程</span>
+      </div>
+      <p class="footer-right">把复杂的东西拆开、弄懂，再重新装回去。</p>
+    </div>
+  </footer>
+</body>
+</html>

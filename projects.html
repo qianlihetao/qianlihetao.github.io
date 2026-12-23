@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目作品 · 邢甘棠</title>
+  <meta name="description" content="邢甘棠的项目作品：代表作《用列表、集合和字典统计词频并绘制词云》，以及四项 Python 程序设计课程实验的完整记录。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="邢甘棠个人主页">XGT<span class="dot">.</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于我</a>
+        <a href="projects.html" class="active" aria-current="page">项目作品</a>
+        <a href="contact.html">联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">PROJECTS / 项目作品</p>
+        <h1 class="page-title" id="page-title">把学到的，<span class="accent">做成看得见的。</span></h1>
+        <p class="lead">
+          这里是我在课程中完成的作品记录。每一个作品都从任务、方法、亲手完成的工作和运行结果四个方面整理；不夸大成果，只呈现可以被复现和核对的过程。
+        </p>
+        <div class="jump-nav" aria-label="作品页内导航">
+          <a class="jump-link" href="#lab4"><span class="arrow" aria-hidden="true">★</span> 代表作 · 实验四</a>
+          <a class="jump-link" href="#labs">Python 课程实验 <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="jump-link" href="#practice">课外编程练习 <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         代表作：Python 课程实验四
+         ============================================================ -->
+    <section class="section section-tight" id="lab4" aria-labelledby="lab4-title">
+      <div class="container">
+        <article class="showcase">
+          <span class="badge">代表作 · FEATURED WORK</span>
+          <h2 class="showcase-title" id="lab4-title">用列表、集合和字典<br class="desktop-break">统计词频并绘制词云</h2>
+          <p class="showcase-summary">
+            Python 程序设计 · 实验四。从一份只有 6 个词的运动会记录开始，到一篇 2984 个词的政策长文，用三种最基础的组合数据类型，把“文本里什么词最重要”变成一个看得见的答案。
+          </p>
+
+          <ul class="meta-list" aria-label="作品基本信息">
+            <li><span class="meta-key">课程</span>Python 程序设计</li>
+            <li><span class="meta-key">类型</span>课程实验 · 个人作品</li>
+            <li><span class="meta-key">时间</span>2026-12-17</li>
+            <li><span class="meta-key">环境</span>Python 3.10.1 · VS Code</li>
+            <li><span class="meta-key">库</span>jieba 0.42.1 · wordcloud 1.9.6</li>
+          </ul>
+
+          <div class="evidence-gallery" aria-label="实验四实际运行结果">
+            <figure class="figure-plate">
+              <img src="assets/lab4-policy-wordcloud.png" width="900" height="500" loading="lazy" alt="policy.txt 的实际运行结果词云：农村、乡村、农业等高频词以更大的字号显示">
+              <figcaption>policy.txt 词云 · 总词数 2984、不同词数 1265，“农村”“乡村”“农业”最醒目</figcaption>
+            </figure>
+            <figure class="figure-plate">
+              <img src="assets/lab4-sports-wordcloud.png" width="900" height="500" loading="lazy" alt="sports.txt 的实际运行结果词云：“跑步”字号最大，“篮球”和“游泳”较小">
+              <figcaption>sports.txt 词云 · 6 条记录、3 个项目；跑步 3 次、篮球 2 次、游泳 1 次</figcaption>
+            </figure>
+          </div>
+
+          <div class="showcase-details">
+            <section class="detail-block" aria-labelledby="detail-task">
+              <div class="detail-heading">
+                <span class="detail-num">01</span>
+                <h3 id="detail-task">任务与目标</h3>
+              </div>
+              <p>
+                练习列表、集合、字典三种组合数据类型的配合：把任意一份文本读成词列表，统计总词数、不同词数和每个词出现的次数，输出词频前十名，再按频次生成一张 <code>.png</code> 词云。先在小的运动记录上核对，再换成长篇政策文本检验通用性。
+              </p>
+            </section>
+
+            <section class="detail-block" aria-labelledby="detail-method">
+              <div class="detail-heading">
+                <span class="detail-num">02</span>
+                <h3 id="detail-method">方法与过程</h3>
+              </div>
+              <p>
+                先由 <code>read_words</code> 得到保留全部重复项的列表 <code>words</code>：<code>sports.txt</code> 按空格切分，<code>policy.txt</code> 用 jieba 分词并只保留长度不小于 2 的纯中文词。再用 <code>len(words)</code> 得总词数、<code>len(set(words))</code> 得不同词数；建立空字典 <code>counts</code> 遍历原列表，第一次遇到记为 1，再次遇到就加 1。最后由 <code>show_result</code> 按次数降序取前十名，并用 <code>generate_from_frequencies</code> 按频次生成词云。
+              </p>
+            </section>
+
+            <section class="detail-block" aria-labelledby="detail-contribution">
+              <div class="detail-heading">
+                <span class="detail-num">03</span>
+                <h3 id="detail-contribution">我的工作</h3>
+              </div>
+              <p>
+                <code>read_words</code> 与 <code>show_result</code> 两个工具函数由教师提供，我没有修改。我完成的是实验四的主程序 <code>lab4.py</code>：选择列表、集合、字典各自承担的任务，写出遍历原列表的字典计数循环，把数据文件从 <code>sports.txt</code> 切换到 <code>policy.txt</code>，运行程序并核对两组输出和词云。
+              </p>
+            </section>
+
+            <section class="detail-block" aria-labelledby="detail-result">
+              <div class="detail-heading">
+                <span class="detail-num">04</span>
+                <h3 id="detail-result">结果与核对</h3>
+              </div>
+              <p>
+                两组数据的总词数都大于不同词数，说明统计的是“出现次数”而不是“有没有出现”。<code>sports.txt</code> 的结果可以与手数直接对上；<code>policy.txt</code> 中“农村”出现 67 次，词云里也是字号最大的词之一，数值、排名和图形三者一致。
+              </p>
+            </section>
+          </div>
+
+          <div class="result-panel">
+            <p class="eyebrow">ACTUAL OUTPUT / 实际运行结果</p>
+            <h3>两份文本，两种规模，同一套方法</h3>
+            <div class="table-wrap" role="region" aria-label="实验四实际运行结果表" tabindex="0">
+              <table class="result-table">
+                <caption>表 1　lab4.py 在两组文本上的实际输出（据实验报告表 1 与本人运行结果整理）</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">文本</th>
+                    <th scope="col">内容</th>
+                    <th scope="col">总词数</th>
+                    <th scope="col">不同词数</th>
+                    <th scope="col">前三个高频词</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-label="文本"><span class="filename">sports.txt</span></th>
+                    <td data-label="内容">运动记录（教师提供的小样本）</td>
+                    <td class="num" data-label="总词数">6</td>
+                    <td class="num" data-label="不同词数">3</td>
+                    <td data-label="前三个高频词">跑步 3 次、篮球 2 次、游泳 1 次</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-label="文本"><span class="filename">policy.txt</span></th>
+                    <td data-label="内容">2026 年中央一号文件正文（中国政府网公开文本）</td>
+                    <td class="num" data-label="总词数">2984</td>
+                    <td class="num" data-label="不同词数">1265</td>
+                    <td data-label="前三个高频词">农村 67 次、乡村 50 次、农业 47 次</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result-note">
+              对应程序输出：<code>len(words)</code> 得总词数，<code>len(set(words))</code> 得不同词数；<code>sports.txt</code> 为 6 和 3，<code>policy.txt</code> 为 2984 和 1265。词云图尺寸均为 900 × 500。
+            </p>
+            <div class="insight">
+              <span class="insight-mark" aria-hidden="true">!</span>
+              <p>
+                <strong>为什么统计次数必须遍历列表，不能遍历集合？</strong>
+                “次数”来自同一个词在原列表里重复出现的多少。若写成 <code>for w in set(words)</code>，每个词只会被访问一次，<code>counts[w]</code> 都会从 0 加 1 变成 1，“农村 67 次”这样的信息就丢失了。所以：<strong>列表保留全部记录，集合负责去重，字典负责“词 → 次数”。</strong>
+              </p>
+            </div>
+          </div>
+
+          <details class="source-box">
+            <summary>
+              <span class="source-title">lab4.py · 词频统计主程序</span>
+              <span class="source-toggle">展开源码</span>
+            </summary>
+<pre class="code-block"><code>"""实验四　用列表、集合和字典统计词频并绘制词云
+第 1 题：运行 pip install jieba wordcloud；把 lab4.py、text_tools.py、sports.txt 放在同一文件夹；
+        用 from text_tools import read_words, show_result 导入配套工具
+第 2 题：读取运动记录得到列表，分别输出记录总数和不同项目数
+第 3 题：创建空字典 counts，遍历原列表统计每个项目出现的次数，再用 show_result 生成词云
+第 4 题：把 name 改为 "policy.txt"，统计政策文本并生成 policy.png
+"""
+from text_tools import read_words, show_result
+name = "policy.txt"
+words = read_words(name)
+print(f"文件：{name}")
+print(f"总词数：{len(words)}")
+print(f"不同词数：{len(set(words))}")
+counts = {}
+for w in words:
+    if w in counts:
+        counts[w] = counts[w] + 1
+    else:
+        counts[w] = 1
+show_result(counts, name)
+</code></pre>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         其他三项 Python 课程实验
+         ============================================================ -->
+    <section class="section" id="labs" aria-labelledby="labs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">PYTHON LABS / 更多课程实验</p>
+          <h2 id="labs-title">四个实验，把编程基础串成一条线。</h2>
+          <p>
+            除了代表作实验四，我还完成了三个同样来自《Python 程序设计》的实验。它们分别练习 turtle 绘图、分支与循环、函数和代码复用；每一个都记录了任务、关键做法和实际结果。
+          </p>
+        </div>
+
+        <div class="lab-list">
+          <!-- 实验一 -->
+          <article class="lab-row" id="lab1" aria-labelledby="lab1-title">
+            <div class="lab-media">
+              <div class="lab-media-pair">
+                <figure class="figure-plate">
+                  <img src="assets/lab1-flag-u10.png" width="736" height="559" loading="lazy" alt="输入 u=10 时 turtle 窗口中的五星红旗截图：旗面宽 300 像素、高 200 像素">
+                  <figcaption>u = 10 的运行截图</figcaption>
+                </figure>
+                <figure class="figure-plate">
+                  <img src="assets/lab1-flag-u20.png" width="736" height="559" loading="lazy" alt="输入 u=20 时 turtle 窗口中的五星红旗截图：旗面宽 600 像素、高 400 像素，整面旗等比放大">
+                  <figcaption>u = 20 的运行截图</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="lab-body">
+              <div class="lab-heading">
+                <span class="lab-index">实验一</span>
+                <span class="lab-topic">TURTLE · 基本语法</span>
+              </div>
+              <h3 id="lab1-title">五星红旗绘制与缩放</h3>
+              <p>
+                <strong>任务</strong>输入每格像素数 u（10～20），按旗面宽 30 格、高 20 格的比例，用 turtle 画出红色旗面与五颗黄色五角星，并比较 u=10 与 u=20 两种尺寸。五角星绘制调用教师提供的 stars.py（未修改）。
+              </p>
+              <div class="fact-row">
+                <div class="fact">
+                  <span>u = 10</span>
+                  <strong>300 × 200</strong>
+                  <small>旗面面积 60000 像素²</small>
+                </div>
+                <div class="fact">
+                  <span>u = 20</span>
+                  <strong>600 × 400</strong>
+                  <small>旗面面积 240000 像素²</small>
+                </div>
+              </div>
+              <p>
+                <strong>结果分析</strong>width = 30u、height = 20u、area = 600u²，所以 u 翻倍时宽、高变为 2 倍，面积变为 4 倍；两次截图中旗面形状和五颗星的位置关系都没有改变。
+              </p>
+            </div>
+          </article>
+
+          <!-- 实验二 -->
+          <article class="lab-row reverse" id="lab2" aria-labelledby="lab2-title">
+            <div class="lab-media">
+              <div class="terminal-stack">
+                <div class="terminal">
+                  <div class="terminal-bar">第 1 组 · 输入 59、60、75、89、90 · 实际输出</div>
+                  <div class="terminal-body">
+                    <p>第 1 名学生的成绩等级：不及格</p>
+                    <p>第 2 名学生的成绩等级：及格</p>
+                    <p>第 3 名学生的成绩等级：及格</p>
+                    <p>第 4 名学生的成绩等级：及格</p>
+                    <p>第 5 名学生的成绩等级：优秀</p>
+                    <p class="t-gap" aria-hidden="true">&nbsp;</p>
+                    <p>总分：373</p>
+                    <p>平均分：74.6</p>
+                    <p class="t-ok">及格人数：4</p>
+                  </div>
+                </div>
+                <div class="terminal">
+                  <div class="terminal-bar">第 2 组 · 输入 60、60、60、60、60 · 实际输出</div>
+                  <div class="terminal-body">
+                    <p>第 1～5 名学生的成绩等级：及格</p>
+                    <p class="t-gap" aria-hidden="true">&nbsp;</p>
+                    <p>总分：300</p>
+                    <p>平均分：60.0</p>
+                    <p class="t-ok">及格人数：5</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-body">
+              <div class="lab-heading">
+                <span class="lab-index">实验二</span>
+                <span class="lab-topic">BRANCH · LOOP / 分支与循环</span>
+              </div>
+              <h3 id="lab2-title">成绩分级与及格人数统计</h3>
+              <p>
+                <strong>任务</strong>连续输入 5 名学生的成绩（0～100 的整数），用 if / elif / else 判为优秀（≥90）、及格（60～89）或不及格（&lt;60）；在循环内累加总分、统计及格人数，循环结束后输出平均分并保留一位小数。
+              </p>
+              <p>
+                <strong>实际结果</strong>第一组（59、60、75、89、90）等级依次为不及格、及格、及格、及格、优秀，总分 373，平均分 74.6，及格 4 人；第二组（五个 60）五人均为及格，总分 300，平均分 60.0，及格 5 人。两组结果与手算一致。
+              </p>
+              <p>
+                <strong>边界分析</strong>60 分落在“及格”而不是“不及格”，90 分落在“优秀”而不是“及格”；“优秀”也满足 <code>score &gt;= 60</code>，所以要计入及格人数。total 与 pass_count 只在循环前清零一次，若每轮都清零，第一组总分只剩最后一人 90 分。
+              </p>
+            </div>
+          </article>
+
+          <!-- 实验三 -->
+          <article class="lab-row" id="lab3" aria-labelledby="lab3-title">
+            <div class="lab-media">
+              <figure class="receipt-plate">
+                <img src="assets/lab3-receipt-group1.png" width="520" height="275" loading="lazy" alt="第 1 组购物小票实际运行截图：2 支笔小计 4 元，3 本本子小计 15 元，原价 19 元，实付 19 元，按原价支付">
+                <figcaption>第 1 组 · 2 支笔、3 本本子 → 原价 19 元，未满 20 元，实付 19 元</figcaption>
+              </figure>
+              <figure class="receipt-plate">
+                <img src="assets/lab3-receipt-group2.png" width="520" height="275" loading="lazy" alt="第 2 组购物小票实际运行截图：5 支笔小计 10 元，2 本本子小计 10 元，原价 20 元，满 20 元减 2 元，实付 18 元">
+                <figcaption>第 2 组 · 5 支笔、2 本本子 → 原价 20 元，满减 2 元，实付 18 元</figcaption>
+              </figure>
+            </div>
+            <div class="lab-body">
+              <div class="lab-heading">
+                <span class="lab-index">实验三</span>
+                <span class="lab-topic">FUNCTION / 函数和代码复用</span>
+              </div>
+              <h3 id="lab3-title">文具购物与满减结算</h3>
+              <p>
+                <strong>任务</strong>用 def 定义带参数、带返回值的 <code>subtotal(price, quantity)</code> 和 <code>pay(total)</code>。笔 2 元/支、本子 5 元/本；原价满 20 元减 2 元，且只减一次。输入两种商品的数量，打印包含小计、原价和实付金额的购物小票。
+              </p>
+              <p>
+                <strong>实际结果</strong>第一组：笔小计 4 元、本子小计 15 元，原价 19 元，实付 19 元；第二组：笔小计 10 元、本子小计 10 元，原价 20 元，满减 2 元后实付 18 元。两张小票与手算一致。
+              </p>
+              <p>
+                <strong>结果分析</strong>同一个 subtotal 被调用两次，分别计算笔和本子的小计；改价格只需改常量，不必改函数体。19 元与 20 元正好卡在满减门槛两侧，验证了 <code>total &gt;= FULL</code> 的边界：正好 20 元也减 2 元，而一单只减一次。
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="labs-note">
+          注：以上四个实验的源代码、实验报告和运行结果图来自本人 2026 年 12 月完成的《Python 程序设计》课程实验。其中实验三的两张截图只裁去了窗口标题栏中的本机路径信息，程序输出内容未改动。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         课外编程练习
+         ============================================================ -->
+    <section class="section section-band" id="practice" aria-labelledby="practice-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">BEYOND CLASS / 课外练习</p>
+          <h2 id="practice-title">课堂之外，也在坚持写代码。</h2>
+          <p>入学后，我还陆续写了一些 C / C++ 小程序，用来练习指针、结构体、数组、文件读写与排序查找，为嵌入式方向打基础。</p>
+        </div>
+
+        <div class="practice-grid">
+          <article class="practice-card">
+            <span class="practice-type">C++ · 单文件 · 文件 I/O</span>
+            <h3>学生成绩管理系统</h3>
+            <p>带菜单的命令行程序：录入、显示、按学号查询、平均分与最高分统计、排序演示；数据保存在 recode.txt，读取时有格式校验，保存前会先备份。</p>
+          </article>
+          <article class="practice-card">
+            <span class="practice-type">C++ · 指针 · 内存管理</span>
+            <h3>指针学习大全</h3>
+            <p>一份可以运行的指针学习笔记：从内存地址、解引用讲到二级指针、函数指针、链表和智能指针，按章节运行就能看到每个知识点的真实输出。</p>
+          </article>
+          <article class="practice-card">
+            <span class="practice-type">C++ · 结构体 · 算法练习</span>
+            <h3>综合练习集</h3>
+            <p>把平时上课和自学写的小程序攒在一起：结构体排序、文件读写、递归、位运算、ASCII 图形、成绩统计……每个函数都可以单独调用。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">XGT<span class="dot">.</span></span>
+        <span>© 2026 邢甘棠 · 昆明理工大学 电子信息工程</span>
+      </div>
+      <p class="footer-right">把复杂的东西拆开、弄懂，再重新装回去。</p>
+    </div>
+  </footer>
+</body>
+</html>
